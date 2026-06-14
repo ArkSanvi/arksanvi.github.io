@@ -1,21 +1,261 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Ark's Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ark Sanvi - Electrical Engineering Undergrad at IIT Kharagpur specializing in Machine Learning and Data Science.">
+    <title>Ark Sanvi | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <h1>Hi, I'm Ark</h1>
-    <p>Electrical Engineering Student</p>
-    <p> Pre-final year @ IIT Kharagpur</p>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">Ark Sanvi.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </div>
+        </div>
+    </nav>
 
-    <h2>Projects</h2>
-    <ul>
-        <li>Project 1</li>
-        <li>Project 2</li>
-    </ul>
+    <main>
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content fade-in-up">
+                    <p class="greeting">Hello, I'm</p>
+                    <h1 class="name">Ark <span>Sanvi</span></h1>
+                    <h2 class="title">Electrical Engineering Undergrad @ IIT Kharagpur</h2>
+                    <p class="bio">I specialize in data science, machine learning, and building innovative software solutions. Passionate about transforming complex data into actionable insights.</p>
+                    <div class="cta-group">
+                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                        <a href="#projects" class="btn btn-secondary">View Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <h2>Contact</h2>
-    <p>Email: arksanvi@gmail.com</p>
-    <p>Institute Email: ark.24@kgpian.iitkgp.ac.in</p>
+        <section id="about" class="about">
+            <div class="container section-container fade-in-up">
+                <div class="section-header">
+                    <h2>Education & Background</h2>
+                </div>
+                <div class="glass-card education-card">
+                    <div class="card-header">
+                        <h3>Indian Institute of Technology, Kharagpur</h3>
+                        <span class="date badge">Expected 2028</span>
+                    </div>
+                    <h4>Bachelor of Technology in Electrical Engineering</h4>
+                    <p class="gpa">CGPA: <strong>8.52/10</strong></p>
+                    <div class="coursework">
+                        <strong>Relevant Coursework:</strong>
+                        <div class="pills">
+                            <span>AI & Machine Learning</span>
+                            <span>Programming & Data Structures</span>
+                            <span>Advanced Calculus</span>
+                            <span>Probability & Statistics</span>
+                            <span>Linear Algebra</span>
+                            <span>Optimization Models</span>
+                            <span>Analog Electronics</span>
+                            <span>Signals & Systems</span>
+                        </div>
+                    </div>
+                    
+                    <div class="extracurricular mt-4">
+                        <strong>Positions of Responsibility:</strong>
+                        <ul class="custom-list mt-2">
+                            <li>KodeinKGP: Technology WEB 3.0 Society (Senior Executive Member)</li>
+                            <li>Prodex: Technovation Society (Trainee)</li>
+                            <li>The Scholars' Avenue (Editor / Reporter)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="experience">
+            <div class="container section-container fade-in-up">
+                <div class="section-header">
+                    <h2>Experience</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Zidio Development</h3>
+                                <span class="date badge">May 2026 – Present</span>
+                            </div>
+                            <h4>Data Science & Analytics Intern (Remote)</h4>
+                            <ul class="custom-list mt-3">
+                                <li>Developed an end-to-end retail analytics platform for customer segmentation, demand forecasting, churn prediction, and inventory optimization.</li>
+                                <li>Performed EDA, data cleaning, and feature engineering on retail sales, customer, and inventory datasets using Python.</li>
+                                <li>Applied clustering and machine learning techniques to generate customer insights.</li>
+                                <li>Built interactive Streamlit dashboards to visualize analytics.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>JPMorgan Chase & Co.</h3>
+                                <span class="date badge">Jan 2026</span>
+                            </div>
+                            <h4>Quantitative Research Virtual Internship</h4>
+                            <ul class="custom-list mt-3">
+                                <li>Completed a simulation focused on quantitative research methods.</li>
+                                <li>Analyzed a book of loans to estimate a customer's probability of default.</li>
+                                <li>Used dynamic programming to convert FICO scores into categorical data to predict defaults.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Cambridge Junior Business School</h3>
+                                <span class="date badge">Feb 2025 – May 2025</span>
+                            </div>
+                            <h4>Research Intern</h4>
+                            <ul class="custom-list mt-3">
+                                <li>Scraped and processed large-scale satellite and geospatial datasets to extract structured insights for research analysis.</li>
+                                <li>Automated data collection workflows, reducing manual preprocessing effort and improving reproducibility.</li>
+                                <li>Conducted exploratory analysis on satellite-derived metrics to support research objectives.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container section-container fade-in-up">
+                <div class="section-header">
+                    <h2>Selected Projects</h2>
+                </div>
+                <div class="project-grid">
+                    <div class="glass-card project-card hover-lift">
+                        <div class="project-content">
+                            <div class="project-icon"><i data-lucide="youtube"></i></div>
+                            <h3>Creator Feedback Tool</h3>
+                            <p class="mt-3">Built a tool to summarize large volumes of YouTube comments to help creators understand audience feedback. Integrated GPT APIs to generate summaries and extract key discussion themes.</p>
+                            <div class="tech-stack mt-4">
+                                <span>Python</span><span>OpenAI API</span><span>YouTube API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card project-card hover-lift">
+                        <div class="project-content">
+                            <div class="project-icon"><i data-lucide="video"></i></div>
+                            <h3>Mic-Following Spotlight</h3>
+                            <p class="mt-3">Built a real-time camera-based spotlight tracking system that detects and follows a subject using computer vision. Team project with hardware integration.</p>
+                            <div class="tech-stack mt-4">
+                                <span>Raspberry Pi</span><span>Python</span><span>OpenCV</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card project-card hover-lift">
+                        <div class="project-content">
+                            <div class="project-icon"><i data-lucide="server"></i></div>
+                            <h3>HTTP Server</h3>
+                            <p class="mt-3">Built a from-scratch HTTP server by implementing core protocol features and handling multiple client connections. A Codecrafters project.</p>
+                            <div class="tech-stack mt-4">
+                                <span>C++</span><span>TCP/IP</span><span>Linux</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container section-container fade-in-up">
+                <div class="section-header">
+                    <h2>Technical Arsenal</h2>
+                </div>
+                
+                <div class="skills-wrapper">
+                    <div class="glass-card skills-card cert-card">
+                        <div class="cert-icon"><i data-lucide="award"></i></div>
+                        <h3>Machine Learning Specialization</h3>
+                        <p class="subtitle mb-4">Stanford University</p>
+                        <ul class="cert-list">
+                            <li><i data-lucide="check-circle" class="text-primary"></i> Supervised Machine Learning</li>
+                            <li><i data-lucide="check-circle" class="text-primary"></i> Advanced Learning Algorithms</li>
+                            <li><i data-lucide="check-circle" class="text-primary"></i> Unsupervised Learning</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card skills-card">
+                        <div class="skill-category">
+                            <h4>Languages</h4>
+                            <div class="pills">
+                                <span>Python</span><span>C++</span><span>C</span><span>Java</span><span>SQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-category mt-4">
+                            <h4>Machine Learning & Data</h4>
+                            <div class="pills">
+                                <span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>EDA</span><span>Clustering</span>
+                            </div>
+                        </div>
+                        <div class="skill-category mt-4">
+                            <h4>Tools & Frameworks</h4>
+                            <div class="pills">
+                                <span>Git/GitHub</span><span>Docker</span><span>Spring Boot</span><span>Kafka</span><span>Linux</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="contact">
+            <div class="container section-container fade-in-up">
+                <div class="glass-card contact-card text-center">
+                    <h2>Let's Connect</h2>
+                    <p class="mt-3 mb-4 max-w-2xl mx-auto">I'm currently looking for new opportunities and my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    <div class="contact-links justify-center mt-4">
+                        <a href="mailto:arksanvi@gmail.com" class="btn btn-primary btn-icon">
+                            <i data-lucide="mail"></i> arksanvi@gmail.com
+                        </a>
+                        <a href="mailto:ark.24@kgpian.iitkgp.ac.in" class="btn btn-outline btn-icon">
+                            <i data-lucide="graduation-cap"></i> IIT KGP Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Ark Sanvi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
 </body>
 </html>
