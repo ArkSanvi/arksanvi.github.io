@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -42,6 +42,9 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- Nav -->
     <nav id="nav">
         <div class="nav-pill">
@@ -60,7 +63,7 @@
         <div class="container hero-inner">
             <div class="hero-badge reveal">
                 <span class="status-dot"></span>
-                Open to opportunities
+                <span id="greeting">Open to opportunities</span>
             </div>
             <h1 class="hero-title reveal">
                 <span class="line">I'm <em>Ark Sanvi</em></span>
@@ -76,11 +79,11 @@
                 <a href="#contact" class="btn-secondary magnetic">Get in touch</a>
             </div>
             <div class="hero-stats reveal">
-                <div class="stat"><span class="stat-num">8.52</span><span class="stat-lbl">CGPA</span></div>
+                <div class="stat"><span class="stat-num" data-count="8.52" data-decimals="2">0</span><span class="stat-lbl">CGPA</span></div>
                 <div class="stat-sep"></div>
-                <div class="stat"><span class="stat-num">3+</span><span class="stat-lbl">Internships</span></div>
+                <div class="stat"><span class="stat-num" data-count="3" data-suffix="+">0</span><span class="stat-lbl">Internships</span></div>
                 <div class="stat-sep"></div>
-                <div class="stat"><span class="stat-num">2028</span><span class="stat-lbl">Expected</span></div>
+                <div class="stat"><span class="stat-num" data-count="2028">0</span><span class="stat-lbl">Expected</span></div>
             </div>
         </div>
         <div class="scroll-hint"><div class="scroll-bar"></div></div>

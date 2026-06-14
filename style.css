@@ -17,8 +17,8 @@
     --pink:        #ea580c;
     --cyan:        #d97706;
 
-    --font-d: 'Instrument Serif', Georgia, serif;
-    --font-b: 'DM Sans', system-ui, sans-serif;
+    --font-d: 'Fraunces', Georgia, serif;
+    --font-b: 'Inter', system-ui, sans-serif;
 
     --r-sm: 10px;
     --r-md: 14px;
@@ -65,8 +65,8 @@ em { font-family: var(--font-d); font-style: italic; }
     width: 100vw; height: 100vh;
     z-index: 0;
     pointer-events: none;
-    filter: blur(60px);
-    opacity: 0.85;
+    filter: blur(40px);
+    opacity: 1;
 }
 
 /* ═══════════════════════════════════════════════
@@ -131,6 +131,8 @@ em { font-family: var(--font-d); font-style: italic; }
     position: absolute;
     opacity: 0;
     animation: decoFloat 18s ease-in-out infinite, decoFadeIn 2s ease forwards;
+    will-change: transform, margin-top;
+    transition: transform 0.3s ease-out;
 }
 
 /* Ring shapes — hollow circles */
@@ -185,20 +187,20 @@ em { font-family: var(--font-d); font-style: italic; }
 .deco-10 { width: 50px; height: 50px; top: 90%; right: 5%; animation-delay: 4.5s;  }
 
 @keyframes decoFloat {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    25%      { transform: translateY(-18px) rotate(3deg); }
-    50%      { transform: translateY(-8px) rotate(-2deg); }
-    75%      { transform: translateY(-22px) rotate(1deg); }
+    0%, 100% { margin-top: 0px; }
+    25%      { margin-top: -18px; }
+    50%      { margin-top: -8px; }
+    75%      { margin-top: -22px; }
 }
 /* Override for diamond to preserve its 45deg base rotation */
 .deco-diamond {
-    animation: decoFloatDiamond 18s ease-in-out infinite, decoFadeIn 2s ease forwards;
+    animation: decoFloat 18s ease-in-out infinite, decoFadeIn 2s ease forwards;
 }
 @keyframes decoFloatDiamond {
-    0%, 100% { transform: rotate(45deg) translateY(0px); }
-    25%      { transform: rotate(48deg) translateY(-18px); }
-    50%      { transform: rotate(43deg) translateY(-8px); }
-    75%      { transform: rotate(46deg) translateY(-22px); }
+    0%, 100% { margin-top: 0px; }
+    25%      { margin-top: -18px; }
+    50%      { margin-top: -8px; }
+    75%      { margin-top: -22px; }
 }
 
 @keyframes decoFadeIn {
@@ -232,6 +234,28 @@ body.hovering .cursor-ring {
     width: 56px; height: 56px;
     background: rgba(15,118,110,0.06);
     border-color: rgba(15,118,110,0.5);
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════════════════ */
+.scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan), var(--purple));
+    background-size: 300% 100%;
+    animation: gradientSlide 3s linear infinite;
+    z-index: 10002;
+    pointer-events: none;
+    border-radius: 0 2px 2px 0;
+    transition: width 0.05s linear;
+    box-shadow: 0 0 8px rgba(15,118,110,0.4);
+}
+@keyframes gradientSlide {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
 }
 
 /* ═══════════════════════════════════════════════
@@ -487,9 +511,10 @@ section { padding: 8rem 0; position: relative; z-index: 2; }
 }
 .exp-card {
     position: relative; border-radius: var(--r-xl);
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.15s ease-out;
+    transform-style: preserve-3d;
+    perspective: 800px;
 }
-.exp-card:hover { transform: translateY(-3px); }
 .exp-body {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--r-xl); padding: 1.75rem 2rem;
@@ -501,7 +526,7 @@ section { padding: 8rem 0; position: relative; z-index: 2; }
     box-shadow: var(--shadow-lg), var(--shadow-glow);
 }
 
-/* Shine effect */
+/* Shine / Tilt glare */
 .exp-shine, .bento-shine {
     position: absolute; inset: 0;
     border-radius: inherit;
@@ -511,6 +536,30 @@ section { padding: 8rem 0; position: relative; z-index: 2; }
 }
 .exp-card:hover .exp-shine,
 .bento-card:hover .bento-shine { opacity: 1; }
+
+/* Animated gradient border on hover */
+.exp-card::before, .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--border-angle, 0deg), var(--purple), var(--pink), var(--cyan), var(--purple));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.exp-card:hover::before, .bento-card:hover::before {
+    opacity: 1;
+    animation: rotateBorder 3s linear infinite;
+}
+@keyframes rotateBorder {
+    to { --border-angle: 360deg; }
+}
+@property --border-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
 
 .exp-head {
     display: flex; justify-content: space-between; align-items: center;
@@ -600,12 +649,13 @@ section { padding: 8rem 0; position: relative; z-index: 2; }
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
-    position: relative; overflow: hidden;
-    transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: visible;
+    transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
     cursor: none;
+    transform-style: preserve-3d;
+    perspective: 800px;
 }
 .bento-card:hover {
-    transform: translateY(-4px);
     border-color: var(--border-hover);
     box-shadow: var(--shadow-lg), var(--shadow-glow);
 }
